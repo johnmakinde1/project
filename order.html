@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Place Order</title></head>
+<body>
+    <h1>Place Order</h1>
+    <form method="POST">
+        Customer Name: <input name="customer_name"><br>
+
+        Product:
+        <select name="product_id">
+            {% for product in products %}
+            <option value="{{ product['id'] }}">
+                {{ product['name'] }} - {{ product['size'] }} - {{ product['color'] }} (Stock: {{ product['stock_quantity'] }})
+            </option>
+            {% endfor %}
+        </select><br>
+
+        Quantity: <input name="quantity" type="number" min="1"><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+</body>
+</html>
